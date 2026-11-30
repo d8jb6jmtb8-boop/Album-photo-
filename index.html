@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e9">
+
+<title>LILIANE. — A Beautiful Soul</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --cream: #f5f0e9;
+    --white: #fffdf9;
+    --dark: #29231f;
+    --brown: #786052;
+    --gold: #b49a75;
+    --wine: #663b43;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s, visibility 1s;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    animation: breathe 2s infinite;
+}
+
+/* =========================
+   PASSWORD
+========================= */
+
+#lockscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background:
+    linear-gradient(rgba(28,22,20,.35),rgba(28,22,20,.55)),
+    url('liliane-01.jpg') center 35%/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    transition: opacity 1s, visibility 1s;
+}
+
+#lockscreen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    color: white;
+    padding: 45px 28px;
+
+    border: 1px solid rgba(255,255,255,.4);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    background: rgba(255,255,255,.08);
+}
+
+.lock-small {
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+.lock-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.lock-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.lock-box input {
+    width: 100%;
+    padding: 16px;
+
+    text-align: center;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid white;
+
+    color: white;
+    outline: none;
+
+    letter-spacing: 10px;
+    font-size: 20px;
+}
+
+.lock-box input::placeholder {
+    color: rgba(255,255,255,.7);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.lock-box button {
+    margin-top: 30px;
+    width: 100%;
+    padding: 16px;
+
+    background: var(--cream);
+    border: none;
+    color: var(--dark);
+
+    letter-spacing: 3px;
+    font-size: 10px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.lock-box button:hover {
+    background: var(--gold);
+    color: white;
+}
+
+#error {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #ffd4d4;
+    min-height: 15px;
+}
+
+/* =========================
+   WEBSITE
+========================= */
+
+#website {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s;
+}
+
+#website.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    height: 75px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(245,240,233,.95);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    border-bottom: 1px solid rgba(0,0,0,.07);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+}
+
+.nav-right {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 90vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    padding: 65px 9%;
+    gap: 55px;
+}
+
+.hero-text {
+    animation: slideUp 1.4s ease;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 9vw, 115px);
+
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--wine);
+    margin-left: 30px;
+}
+
+.hero-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.5;
+
+    max-width: 400px;
+    margin-top: 35px;
+
+    color: var(--brown);
+}
+
+.hero-button {
+    display: inline-block;
+
+    margin-top: 35px;
+    padding: 17px 30px;
+
+    border: 1px solid var(--brown);
+
+    text-decoration: none;
+    color: var(--dark);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.hero-image {
+    height: 590px;
+    position: relative;
+    overflow: hidden;
+
+    animation: slideUp 1.7s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 30%;
+
+    transition: transform 1.5s;
+}
+
+.hero-image:hover img {
+    transform: scale(1.04);
+}
+
+.hero-image::after {
+    content: '01 / LILIANE';
+
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+
+    color: white;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    text-align: center;
+    padding: 120px 20px;
+    background: var(--white);
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 1.25;
+}
+
+.intro h2 span {
+    color: var(--wine);
+    font-style: italic;
+}
+
+.intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+
+    color: var(--brown);
+    margin-top: 25px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section {
+    padding: 120px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 65px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 75px);
+    font-weight: 400;
+}
+
+.section-heading p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 65px 25px;
+}
+
+.photo {
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.photo:nth-child(1) {
+    grid-column: 1 / 7;
+}
+
+.photo:nth-child(2) {
+    grid-column: 8 / 13;
+    margin-top: 120px;
+}
+
+.photo:nth-child(3) {
+    grid-column: 2 / 8;
+}
+
+.photo:nth-child(4) {
+    grid-column: 9 / 13;
+    margin-top: 90px;
+}
+
+.photo:nth-child(5) {
+    grid-column: 1 / 6;
+}
+
+.photo:nth-child(6) {
+    grid-column: 7 / 13;
+    margin-top: 100px;
+}
+
+.photo:nth-child(7) {
+    grid-column: 3 / 11;
+}
+
+.photo img {
+    width: 100%;
+    height: 470px;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 1s ease;
+}
+
+.photo:nth-child(2) img,
+.photo:nth-child(4) img {
+    height: 390px;
+}
+
+.photo:nth-child(7) img {
+    height: 600px;
+}
+
+.photo:hover img {
+    transform: scale(1.04);
+}
+
+.photo-caption {
+    padding-top: 18px;
+}
+
+.photo-caption small {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 9px;
+}
+
+.photo-caption h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+.photo-caption p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+
+    color: var(--brown);
+    margin-top: 5px;
+}
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote {
+    background: var(--wine);
+    color: white;
+
+    text-align: center;
+    padding: 120px 25px;
+}
+
+.quote .symbol {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: #c9ad91;
+}
+
+.quote h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 400;
+
+    max-width: 850px;
+    margin: auto;
+
+    line-height: 1.3;
+}
+
+.quote p {
+    margin-top: 30px;
+
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    color: #e0c9b7;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.details {
+    padding: 120px 8%;
+    background: var(--white);
+}
+
+.details-title {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.details-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    font-weight: 400;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 35px;
+}
+
+.detail {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d8c9b9;
+}
+
+.detail span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.detail h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 400;
+
+    margin: 20px 0;
+}
+
+.detail p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.5;
+
+    color: var(--brown);
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter {
+    padding: 140px 25px;
+    text-align: center;
+}
+
+.letter-content {
+    max-width: 680px;
+    margin: auto;
+}
+
+.letter-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 400;
+
+    margin: 30px 0;
+}
+
+.letter h2 span {
+    font-style: italic;
+    color: var(--wine);
+}
+
+.letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.9;
+
+    color: var(--brown);
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+
+    margin-top: 40px;
+    color: var(--wine);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #29231f;
+    color: white;
+
+    padding: 60px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+    font-weight: 400;
+}
+
+footer p {
+    color: #bba996;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+.music-player {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: rgba(41,35,31,.94);
+    color: white;
+
+    padding: 13px 18px;
+    border-radius: 50px;
+
+    box-shadow: 0 5px 30px rgba(0,0,0,.15);
+}
+
+.music-player button {
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.music-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.equalizer {
+    display: flex;
+    gap: 3px;
+
+    height: 15px;
+    align-items: center;
+}
+
+.equalizer i {
+    display: block;
+
+    width: 2px;
+    height: 5px;
+
+    background: var(--gold);
+}
+
+.music-player.playing .equalizer i {
+    animation: equalize .5s infinite alternate;
+}
+
+.equalizer i:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.equalizer i:nth-child(3) {
+    animation-delay: .4s;
+}
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+#lightbox {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(20,17,15,.96);
+
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+}
+
+#lightbox.active {
+    display: flex;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+#closeLightbox {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+
+    color: white;
+    background: none;
+    border: none;
+
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes breathe {
+    0%,100% { opacity: .5; }
+    50% { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes equalize {
+    from { height: 4px; }
+    to { height: 15px; }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 1s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    nav {
+        height: 65px;
+        padding: 0 6%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 78px;
+    }
+
+    .hero-image {
+        height: 490px;
+    }
+
+    .intro {
+        padding: 90px 25px;
+    }
+
+    .gallery-section {
+        padding: 85px 6%;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 15px;
+    }
+
+    .gallery {
+        display: block;
+    }
+
+    .photo {
+        margin: 0 0 50px !important;
+    }
+
+    .photo img,
+    .photo:nth-child(2) img,
+    .photo:nth-child(4) img {
+        height: 440px;
+    }
+
+    .photo:nth-child(7) img {
+        height: 500px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .details-title h2 {
+        font-size: 43px;
+    }
+
+    .quote {
+        padding: 90px 25px;
+    }
+
+    .letter {
+        padding: 100px 25px;
+    }
+
+    .music-player {
+        bottom: 15px;
+        right: 12px;
+        padding: 11px 15px;
+    }
+
+    .nav-right {
+        font-size: 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div id="loader">
+    <div class="loader-text">LILIANE.</div>
+</div>
+
+<!-- PASSWORD -->
+
+<div id="lockscreen">
+
+    <div class="lock-box">
+
+        <div class="lock-small">
+            A PRIVATE COLLECTION
+        </div>
+
+        <h1 class="lock-title">Liliane.</h1>
+
+        <p class="lock-subtitle">
+            A little world made for you.
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="YOUR SECRET CODE"
+            maxlength="4"
+            inputmode="numeric"
+            autocomplete="off"
+        >
+
+        <button onclick="unlock()">
+            ENTER YOUR WORLD →
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+
+</div>
+
+<!-- MUSIQUE -->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="musique.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SITE PRINCIPAL -->
+
+<div id="website">
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">LILIANE.</div>
+
+    <div class="nav-right">
+        A BEAUTIFUL SOUL · EST. ALWAYS
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <div class="eyebrow">
+            AN APPRECIATION OF BEAUTY
+        </div>
+
+        <h1>
+            Lilia<span>ne.</span>
+        </h1>
+
+        <p class="hero-description">
+            Some people are simply impossible
+            to describe. You are one of them.
+        </p>
+
+        <a href="#gallery" class="hero-button">
+            DISCOVER YOUR WORLD →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="liliane-01.jpg"
+            alt="Liliane"
+        >
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro reveal">
+
+    <div class="eyebrow">
+        A NOTE ABOUT YOU
+    </div>
+
+    <h2>
+        Not everything beautiful<br>
+        needs <span>an explanation.</span>
+    </h2>
+
+    <p>
+        And perhaps, you are the perfect example.
+    </p>
+
+</section>
+
+<!-- GALERIE -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="section-heading reveal">
+
+        <div>
+
+            <div class="eyebrow">
+                THE ART OF BEING YOU
+            </div>
+
+            <h2>The Gallery.</h2>
+
+        </div>
+
+        <p>SEVEN MOMENTS · ONE MUSE</p>
+
+    </div>
+
+    <div class="gallery">
+
+        <!-- PHOTO 1 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-01.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>01 — GOLDEN HOUR</small>
+
+                <h3>Made of sunshine.</h3>
+
+                <p>
+                    Il y a des personnes qui semblent
+                    avoir été dessinées par la lumière.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 2 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-02.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>02 — PURPLE MOOD</small>
+
+                <h3>A different kind of magic.</h3>
+
+                <p>
+                    Tu as ce petit quelque chose
+                    qui rend chaque regard particulier.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 3 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-3.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>03 — THE DETAILS</small>
+
+                <h3>Simply captivating.</h3>
+
+                <p>
+                    Ton charme réside aussi
+                    dans les petits détails.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 4 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-4.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>04 — RED PASSION</small>
+
+                <h3>Unforgettable presence.</h3>
+
+                <p>
+                    Certaines présences ne passent
+                    jamais inaperçues.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 5 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-5.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>05 — TIMELESS</small>
+
+                <h3>Elegance is an attitude.</h3>
+
+                <p>
+                    L'élégance est parfois une façon
+                    naturelle d'exister.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 6 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-6.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>06 — SOFT MOMENTS</small>
+
+                <h3>Beauty in simplicity.</h3>
+
+                <p>
+                    La simplicité te va
+                    particulièrement bien.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHOTO 7 -->
+
+        <div class="photo reveal" onclick="openPhoto(this)">
+
+            <img src="liliane-7.jpg" alt="Liliane">
+
+            <div class="photo-caption">
+
+                <small>07 — THE FINAL PORTRAIT</small>
+
+                <h3>One of a kind.</h3>
+
+                <p>
+                    Une beauté qui mérite qu'on prenne
+                    le temps de l'admirer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CITATION -->
+
+<section class="quote reveal">
+
+    <div class="symbol">“</div>
+
+    <h2>
+        Even the most beautiful photographs
+        could never capture everything
+        that makes you special.
+    </h2>
+
+    <p>
+        THERE IS MORE TO YOU THAN MEETS THE EYE.
+    </p>
+
+</section>
+
+<!-- DETAILS -->
+
+<section class="details">
+
+    <div class="details-title reveal">
+
+        <div class="eyebrow">
+            BEYOND THE PHOTOGRAPHS
+        </div>
+
+        <h2>The little things.</h2>
+
+    </div>
+
+    <div class="details-grid">
+
+        <div class="detail reveal">
+
+            <span>01 / YOUR SMILE</span>
+
+            <h3>Le sourire.</h3>
+
+            <p>
+                Il y a des sourires qui illuminent
+                une photographie. Le tien en fait partie.
+            </p>
+
+        </div>
+
+        <div class="detail reveal">
+
+            <span>02 / YOUR EYES</span>
+
+            <h3>Le regard.</h3>
+
+            <p>
+                Un regard qui attire l'attention
+                sans jamais avoir besoin de la réclamer.
+            </p>
+
+        </div>
+
+        <div class="detail reveal">
+
+            <span>03 / YOUR AURA</span>
+
+            <h3>Ton aura.</h3>
+
+            <p>
+                Cette présence particulière
+                qui te rend différente.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LETTRE -->
+
+<section class="letter reveal">
+
+    <div class="letter-content">
+
+        <div class="letter-label">
+            A LITTLE LETTER FOR YOU
+        </div>
+
+        <h2>
+            Dear <span>Liliane,</span>
+        </h2>
+
+        <p>
+
+            Je voulais simplement prendre un instant
+            pour te montrer à quel point tu es belle.
+
+            <br><br>
+
+            Pas seulement à travers ces photographies,
+            mais aussi à travers ces petits détails
+            qui font de toi une personne particulière.
+
+            <br><br>
+
+            Alors j'ai décidé de réunir quelques-uns
+            de ces instants dans un petit univers,
+            imaginé spécialement pour toi.
+
+            <br><br>
+
+            Parce que certaines personnes méritent
+            qu'on prenne le temps de leur rappeler
+            à quel point elles sont exceptionnelles.
+
+            <br><br>
+
+            And today, this little world is yours.
+
+        </p>
+
+        <div class="signature">
+            With appreciation.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>LILIANE.</h2>
+
+    <p>
+        A BEAUTIFUL SOUL · A TIMELESS COLLECTION
+    </p>
+
+    <p style="margin-top:35px;">
+        MADE WITH CARE.
+    </p>
+
+</footer>
+
+</div>
+
+<!-- LECTEUR MUSICAL -->
+
+<div class="music-player" id="musicPlayer">
+
+    <div class="equalizer">
+        <i></i>
+        <i></i>
+        <i></i>
+    </div>
+
+    <span class="music-label">MUSIC</span>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        ▶
+    </button>
+
+</div>
+
+<!-- IMAGE PLEIN ÉCRAN -->
+
+<div id="lightbox" onclick="closePhoto()">
+
+    <button id="closeLightbox">×</button>
+
+    <img id="lightboxImage" src="" alt="Liliane">
+
+</div>
+
+<script>
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const correctPassword = "1801";
+
+const lockscreen =
+document.getElementById("lockscreen");
+
+const website =
+document.getElementById("website");
+
+const passwordInput =
+document.getElementById("password");
+
+const music =
+document.getElementById("backgroundMusic");
+
+const musicPlayer =
+document.getElementById("musicPlayer");
+
+const musicButton =
+document.getElementById("musicButton");
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+function unlock() {
+
+    if(passwordInput.value === correctPassword) {
+
+        lockscreen.classList.add("unlocked");
+
+        website.classList.add("visible");
+
+        document.body.style.overflow = "auto";
+
+        music.volume = 0.45;
+
+        music.play().then(() => {
+
+            musicPlayer.classList.add("playing");
+
+            musicButton.textContent = "Ⅱ";
+
+        }).catch(() => {
+
+            musicButton.textContent = "▶";
+
+        });
+
+    } else {
+
+        document.getElementById("error").textContent =
+        "Ce code ne semble pas être le bon. Réessaie. ♡";
+
+        passwordInput.value = "";
+
+        passwordInput.focus();
+
+    }
+
+}
+
+passwordInput.addEventListener("keydown", function(e) {
+
+    if(e.key === "Enter") {
+        unlock();
+    }
+
+});
+
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+function toggleMusic() {
+
+    if(music.paused) {
+
+        music.play().catch(() => {
+
+            musicButton.textContent = "▶";
+
+        });
+
+    } else {
+
+        music.pause();
+
+    }
+
+}
+
+music.addEventListener("play", () => {
+
+    musicPlayer.classList.add("playing");
+
+    musicButton.textContent = "Ⅱ";
+
+});
+
+music.addEventListener("pause", () => {
+
+    musicPlayer.classList.remove("playing");
+
+    musicButton.textContent = "▶";
+
+});
+
+music.addEventListener("error", () => {
+
+    console.error("Impossible de charger la musique.");
+
+});
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+function openPhoto(element) {
+
+    const image = element.querySelector("img");
+
+    document.getElementById("lightboxImage").src =
+    image.src;
+
+    document.getElementById("lightbox").classList.add("active");
+
+}
+
+function closePhoto() {
+
+    document.getElementById("lightbox").classList.remove("active");
+
+}
+
+document.addEventListener("keydown", function(e) {
+
+    if(e.key === "Escape") {
+        closePhoto();
+    }
+
+});
+
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+
+    threshold: 0.12
+
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* =========================
+   LOADER
+========================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(() => {
+
+        document.getElementById("loader").classList.add("hide");
+
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>
